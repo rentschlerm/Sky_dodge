@@ -44,6 +44,14 @@ public class MainActivity extends Activity {
         if (hasFocus) hideBars();
     }
 
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        web.evaluateJavascript("(window.onBack && window.onBack()) ? 'y' : 'n'", v -> {
+            if (v == null || !v.contains("y")) finish();
+        });
+    }
+
     @Override protected void onPause() { super.onPause(); web.onPause(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); hideBars(); }
 }
